@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat BTG</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;}
+:root{
+  --sb:#171717; --main:#212121; --card:#2f2f2f; --card2:#383838;
+  --border:rgba(255,255,255,.1); --t1:#ececec; --t2:#8e8ea0; --t3:#565869;
+  --pur:#7c3aed; --pur-l:#a78bfa; --pur-dim:rgba(124,58,237,.15);
+  --font:'Inter',system-ui,sans-serif;
+}
+body{font-family:var(--font);background:var(--main);color:var(--t1);display:flex;height:100vh;}
+
+/* ════════════════════════════════
+   LOGIN SCREEN
+════════════════════════════════ */
+#loginScreen{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(ellipse at 50% 0%, rgba(124,58,237,.35) 0%, #0d0d0d 65%);
+  display:flex;align-items:center;justify-content:center;
+  animation:bgPulse 8s ease-in-out infinite;
+}
+@keyframes bgPulse{0%,100%{background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.35) 0%,#0d0d0d 65%)}50%{background:radial-gradient(ellipse at 50% 10%,rgba(124,58,237,.5) 0%,#0d0d0d 60%)}}
+
+.login-card{
+  background:rgba(25,25,25,.92);
+  border:1px solid rgba(124,58,237,.25);
+  border-radius:22px;
+  padding:44px 40px;
+  width:100%;max-width:420px;
+  box-shadow:0 0 80px rgba(124,58,237,.2), 0 24px 64px rgba(0,0,0,.6);
+  backdrop-filter:blur(20px);
+  animation:cardIn .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+
+.login-logo{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;margin-bottom:8px;
+}
+.login-logo-icon{
+  width:48px;height:48px;
+  background:linear-gradient(135deg,var(--pur),var(--pur-l));
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 30px rgba(124,58,237,.6);
+  animation:glow 2.5s ease-in-out infinite;
+}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(124,58,237,.5)}50%{box-shadow:0 0 40px rgba(167,139,250,.7)}}
+.login-logo-icon svg{width:26px;height:26px;fill:white;}
+.login-logo-name{font-size:26px;font-weight:700;color:white;}
+.login-logo-name span{color:var(--pur-l);}
+
+.login-tagline{text-align:center;font-size:14px;color:var(--t2);margin-bottom:32px;}
+
+.login-tabs{display:flex;gap:2px;background:#1a1a1a;border-radius:10px;padding:3px;margin-bottom:26px;}
+.login-tab{
+  flex:1;padding:8px;border:none;border-radius:8px;
+  font-family:var(--font);font-size:13.5px;font-weight:500;
+  cursor:pointer;transition:all .18s;color:var(--t2);background:transparent;
+}
+.login-tab.active{background:var(--pur);color:white;box-shadow:0 2px 10px rgba(124,58,237,.4);}
+
+.form-group{margin-bottom:16px;}
+.form-label{font-size:12.5px;font-weight:500;color:var(--t2);margin-bottom:6px;display:block;}
+.form-input{
+  width:100%;padding:11px 14px;
+  background:#1e1e1e;border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;outline:none;
+  font-family:var(--font);font-size:14px;color:var(--t1);
+  transition:border-color .18s,box-shadow .18s;
+}
+.form-input:focus{border-color:rgba(124,58,237,.6);box-shadow:0 0 0 3px rgba(124,58,237,.12);}
+.form-input::placeholder{color:var(--t3);}
+
+.login-btn{
+  width:100%;padding:12px;margin-top:6px;
+  background:linear-gradient(135deg,var(--pur),#9333ea);
+  border:none;border-radius:10px;
+  font-family:var(--font);font-size:14.5px;font-weight:600;
+  color:white;cursor:pointer;transition:all .18s;
+  box-shadow:0 4px 20px rgba(124,58,237,.4);
+}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(124,58,237,.55);}
+.login-btn:active{transform:translateY(0);}
+
+.login-divider{display:flex;align-items:center;gap:12px;margin:20px 0;}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.login-divider span{font-size:12px;color:var(--t3);}
+
+.social-btns{display:flex;gap:8px;}
+.social-btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px;background:#1e1e1e;border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;cursor:pointer;font-family:var(--font);
+  font-size:13px;color:var(--t2);transition:all .15s;
+}
+.social-btn:hover{background:#2a2a2a;color:var(--t1);border-color:rgba(255,255,255,.2);}
+.social-btn svg{width:18px;height:18px;}
+
+.login-footer{text-align:center;font-size:12.5px;color:var(--t3);margin-top:22px;}
+.login-footer a{color:var(--pur-l);text-decoration:none;cursor:pointer;}
+.login-footer a:hover{text-decoration:underline;}
+
+.login-error{
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);
+  border-radius:8px;padding:10px 14px;
+  font-size:13px;color:#fca5a5;margin-bottom:14px;display:none;
+}
+
+/* ════════════════════════════════
+   SIDEBAR
+════════════════════════════════ */
+.sb{width:260px;min-width:260px;background:var(--sb);display:flex;flex-direction:column;height:100vh;border-right:1px solid var(--border);}
+.sb-top{padding:12px 8px 8px;}
+.sb-logo-row{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px;}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--pur),var(--pur-l));border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 18px rgba(124,58,237,.5);}
+.logo-mark svg{width:18px;height:18px;fill:white;}
+.ic-btn{width:34px;height:34px;background:transparent;border:none;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t1);transition:background .15s;}
+.ic-btn:hover{background:rgba(255,255,255,.08);}
+.ic-btn svg{width:18px;height:18px;stroke:var(--t1);fill:none;}
+.sb-row{display:flex;align-items:center;padding:8px 12px;border-radius:10px;cursor:pointer;transition:background .15s;gap:12px;color:var(--t2);font-size:14px;border:none;background:transparent;font-family:var(--font);width:100%;text-align:left;}
+.sb-row:hover{background:rgba(255,255,255,.07);color:var(--t1);}
+.sb-row svg{flex-shrink:0;width:17px;height:17px;stroke:currentColor;fill:none;}
+.conv-scroll{flex:1;overflow-y:auto;padding:4px 8px;}
+.conv-scroll::-webkit-scrollbar{width:4px;}
+.conv-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px;}
+.sec-lbl{padding:10px 12px 4px;font-size:11.5px;font-weight:500;color:var(--t3);}
+.conv-item{padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--t2);font-size:13.5px;transition:all .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.conv-item:hover{background:rgba(255,255,255,.07);color:var(--t1);}
+.conv-item.active{background:rgba(255,255,255,.09);color:var(--t1);}
+.sb-foot{border-top:1px solid var(--border);padding:8px;}
+.upgrade-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .15s;margin-bottom:2px;}
+.upgrade-row:hover{background:rgba(255,255,255,.07);}
+.upg-icon{width:32px;height:32px;border-radius:50%;background:#1a1a2e;border:1px solid rgba(124,58,237,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.upg-icon svg{width:15px;height:15px;stroke:var(--pur-l);fill:none;}
+.upg-text p{font-size:13px;font-weight:500;color:var(--t1);}
+.upg-text span{font-size:11.5px;color:var(--t2);}
+.user-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;transition:background .15s;}
+.user-row:hover{background:rgba(255,255,255,.07);}
+.user-ava{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--pur),var(--pur-l));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+.user-row p{font-size:13.5px;font-weight:500;color:var(--t1);flex:1;}
+.user-badge{font-size:10px;background:var(--pur-dim);border:1px solid rgba(124,58,237,.3);color:var(--pur-l);padding:2px 7px;border-radius:20px;margin-left:4px;}
+.user-row button{background:transparent;border:none;cursor:pointer;color:var(--t2);}
+.user-row button svg{width:16px;height:16px;stroke:currentColor;fill:none;display:block;}
+
+/* ════════════════════════════════
+   MAIN
+════════════════════════════════ */
+.main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;position:relative;}
+.topbar{display:flex;align-items:center;justify-content:flex-end;padding:10px 16px;}
+.model-btn{display:flex;align-items:center;gap:7px;padding:7px 14px;background:transparent;border:1.5px solid rgba(255,255,255,.2);border-radius:999px;color:var(--t1);font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;}
+.model-btn:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.05);}
+.model-btn svg{width:14px;height:14px;stroke:var(--t2);fill:none;}
+
+/* Messages */
+.messages{flex:1;overflow-y:auto;}
+.messages::-webkit-scrollbar{width:5px;}
+.messages::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07);border-radius:5px;}
+
+/* Welcome */
+.welcome{display:flex;flex-direction:column;align-items:center;padding:52px 24px 24px;text-align:center;}
+.welcome-title{font-size:32px;font-weight:700;color:var(--t1);margin-bottom:6px;letter-spacing:-.4px;}
+.welcome-sub{font-size:15px;color:var(--t2);margin-bottom:28px;}
+
+/* Input box */
+.input-outer{width:100%;max-width:720px;margin-bottom:18px;}
+.input-box{background:var(--card);border-radius:20px;overflow:hidden;transition:box-shadow .2s;}
+.input-box:focus-within{box-shadow:0 0 0 1.5px rgba(124,58,237,.5);}
+.inp-area{padding:14px 18px 0;}
+.inp-field{width:100%;border:none;outline:none;font-family:var(--font);font-size:15px;color:var(--t1);background:transparent;resize:none;min-height:26px;max-height:180px;overflow-y:auto;line-height:1.6;}
+.inp-field::placeholder{color:var(--t3);}
+.inp-bottom{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 12px;gap:6px;}
+.inp-tools{display:flex;gap:2px;flex-wrap:wrap;}
+
+/* Mode tool buttons */
+.tool-btn{display:flex;align-items:center;gap:5px;padding:6px 10px;background:transparent;border:none;border-radius:8px;color:var(--t2);font-family:var(--font);font-size:12.5px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.tool-btn:hover{background:rgba(255,255,255,.08);color:var(--t1);}
+.tool-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;flex-shrink:0;}
+.tool-btn.m-img.on{background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.4);color:var(--pur-l);}
+.tool-btn.m-prompt.on{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#fbbf24;}
+.tool-btn.m-photo.on{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#34d399;}
+.tool-btn.m-text.on{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);color:#93c5fd;}
+
+/* Mode pill */
+.mode-pill{display:none;align-items:center;gap:7px;padding:6px 14px;border-radius:20px;font-size:12.5px;margin:8px 14px 0;}
+.mode-pill.show{display:flex;}
+.mode-pill svg{width:14px;height:14px;stroke:currentColor;fill:none;flex-shrink:0;}
+.mode-pill button{background:transparent;border:none;cursor:pointer;color:inherit;font-size:15px;line-height:1;margin-left:auto;}
+.pill-img{background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);color:var(--pur-l);}
+.pill-prompt{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);color:#fbbf24;}
+.pill-photo{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);color:#34d399;}
+.pill-text{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.25);color:#93c5fd;}
+
+/* Send btn */
+.send-btn{width:34px;height:34px;background:white;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;flex-shrink:0;}
+.send-btn:hover{background:#e0e0e0;transform:scale(1.06);}
+.send-btn:active{transform:scale(.96);}
+.send-btn:disabled{background:rgba(255,255,255,.12);cursor:not-allowed;transform:none;}
+.send-btn svg{width:16px;height:16px;stroke:#212121;fill:none;stroke-width:2.5;}
+.send-btn:disabled svg{stroke:rgba(255,255,255,.25);}
+
+/* Suggestion cards */
+.sug-row{display:flex;gap:8px;width:100%;max-width:900px;overflow-x:auto;padding-bottom:4px;}
+.sug-row::-webkit-scrollbar{height:3px;}
+.sug-row::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:3px;}
+.sug-card{flex:0 0 auto;width:166px;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;transition:all .15s;font-family:var(--font);}
+.sug-card:hover{background:var(--card2);border-color:rgba(124,58,237,.3);}
+.sug-icon{font-size:22px;margin-bottom:10px;display:block;}
+.sug-main{font-size:13px;font-weight:500;color:var(--t1);line-height:1.4;}
+.sug-sub{font-size:12px;color:var(--t2);margin-top:3px;line-height:1.4;}
+
+/* Messages */
+.msg-wrap{animation:fi .22s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg-row{max-width:720px;margin:0 auto;padding:14px 24px;display:flex;gap:14px;align-items:flex-start;}
+.msg-row.user{justify-content:flex-end;}
+.msg-ava{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px;}
+.msg-ava.ai{background:linear-gradient(135deg,var(--pur),var(--pur-l));color:#fff;box-shadow:0 0 12px rgba(124,58,237,.4);}
+.bubble{font-size:15px;line-height:1.75;word-break:break-word;}
+.bubble.ai{color:var(--t1);}
+.bubble.user{background:var(--card);color:var(--t1);padding:12px 18px;border-radius:18px;border-top-right-radius:4px;max-width:75%;}
+.msg-body{flex:1;min-width:0;}
+.msg-row.user .msg-body{display:flex;justify-content:flex-end;}
+.msg-actions{display:flex;gap:2px;margin-top:8px;opacity:0;transition:opacity .15s;}
+.msg-wrap:hover .msg-actions{opacity:1;}
+.m-act{width:30px;height:30px;background:transparent;border:none;border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--t2);cursor:pointer;transition:all .1s;}
+.m-act:hover{background:rgba(255,255,255,.08);color:var(--t1);}
+.m-act svg{width:15px;height:15px;stroke:currentColor;fill:none;}
+
+/* Typing */
+.typing-dots{display:flex;gap:4px;align-items:center;padding:4px 0;}
+.typing-dots span{width:6px;height:6px;background:var(--t3);border-radius:50%;animation:bl 1.3s ease-in-out infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}
+.typing-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:scale(.8)}30%{opacity:1;transform:scale(1)}}
+
+/* Code */
+pre.cb{background:#1a1a1a;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;margin:10px 0;font-family:'JetBrains Mono',monospace;font-size:13px;color:#e2e8f0;overflow-x:auto;line-height:1.6;white-space:pre-wrap;}
+code.ic{background:#1a1a1a;border:1px solid rgba(255,255,255,.1);padding:2px 6px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pur-l);}
+
+/* Image result */
+.img-lbl{font-size:12.5px;color:var(--t2);margin-bottom:8px;}
+.res-img{max-width:480px;width:100%;border-radius:14px;display:block;border:1px solid rgba(255,255,255,.08);box-shadow:0 6px 28px rgba(0,0,0,.5);margin-top:4px;}
+.img-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.img-act{display:flex;align-items:center;gap:5px;padding:6px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--t2);font-family:var(--font);font-size:12.5px;cursor:pointer;transition:all .12s;}
+.img-act:hover{background:var(--card2);color:var(--t1);border-color:rgba(124,58,237,.3);}
+.img-act svg{width:14px;height:14px;stroke:currentColor;fill:none;}
+
+/* Skeleton */
+.skel{width:480px;max-width:100%;height:290px;border-radius:14px;background:linear-gradient(90deg,#272727 25%,#323232 50%,#272727 75%);background-size:200% 100%;animation:shim 1.6s infinite;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1px solid rgba(255,255,255,.06);}
+@keyframes shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skel svg{width:30px;height:30px;stroke:var(--pur-l);fill:none;animation:pu 2s ease-in-out infinite;}
+@keyframes pu{0%,100%{opacity:.3}50%{opacity:.9}}
+.skel p{font-size:13px;color:var(--t3);}
+
+/* Prompt box */
+.prompt-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:8px;padding:7px 12px;margin-bottom:10px;font-size:12.5px;color:#fbbf24;}
+.prompt-badge svg{width:14px;height:14px;stroke:#fbbf24;fill:none;}
+.prompt-box{background:#1e1a0e;border:1px solid rgba(251,191,36,.2);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.7;color:#fde68a;position:relative;}
+.copy-pb{position:absolute;top:10px;right:10px;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.25);border-radius:6px;padding:4px 10px;font-size:11.5px;color:#fbbf24;cursor:pointer;font-family:var(--font);transition:all .12s;}
+.copy-pb:hover{background:rgba(251,191,36,.25);}
+
+/* Text doc result */
+.text-doc{background:#151a20;border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:18px 20px;font-size:14px;line-height:1.8;color:#cbd5e1;margin-top:6px;position:relative;}
+.text-doc-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);border-radius:8px;padding:7px 12px;margin-bottom:10px;font-size:12.5px;color:#93c5fd;}
+.text-doc-badge svg{width:14px;height:14px;stroke:#93c5fd;fill:none;}
+.copy-td{position:absolute;top:10px;right:10px;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.25);border-radius:6px;padding:4px 10px;font-size:11.5px;color:#93c5fd;cursor:pointer;font-family:var(--font);transition:all .12s;}
+.copy-td:hover{background:rgba(59,130,246,.25);}
+
+/* Photo badge */
+.photo-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;padding:7px 12px;margin-bottom:10px;font-size:12.5px;color:#34d399;}
+.photo-badge svg{width:14px;height:14px;stroke:#34d399;fill:none;}
+
+/* Bottom input */
+.bottom-zone{padding:8px 24px 14px;display:none;}
+.bottom-box{max-width:720px;margin:0 auto;background:var(--card);border-radius:20px;overflow:hidden;transition:box-shadow .2s;}
+.bottom-box:focus-within{box-shadow:0 0 0 1.5px rgba(124,58,237,.5);}
+.foot-note{text-align:center;font-size:12px;color:var(--t3);margin-top:10px;max-width:720px;margin-left:auto;margin-right:auto;}
+
+/* Scroll down */
+.scr-btn{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:30px;height:30px;background:var(--card);border:1px solid var(--border);border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;color:var(--t1);z-index:10;}
+.scr-btn:hover{background:var(--card2);}
+.scr-btn.show{display:flex;}
+.scr-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;}
+
+/* Model dropdown */
+.mdrop{position:absolute;top:52px;right:16px;background:#2a2a2a;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px;z-index:100;width:230px;box-shadow:0 8px 32px rgba(0,0,0,.5);display:none;}
+.mdrop.open{display:block;}
+.mopt{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:9px;cursor:pointer;transition:background .1s;}
+.mopt:hover{background:rgba(255,255,255,.07);}
+.mopt.sel{background:rgba(124,58,237,.12);}
+.mopt-l p{font-size:13.5px;font-weight:500;color:var(--t1);}
+.mopt-l span{font-size:12px;color:var(--t2);}
+.mopt-chk{width:16px;height:16px;stroke:var(--pur-l);fill:none;}
+
+.help-btn{position:fixed;bottom:18px;right:18px;width:32px;height:32px;background:var(--card);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:15px;font-weight:700;}
+.help-btn:hover{background:var(--card2);color:var(--t1);}
+</style>
+</head>
+<body>
+
+<!-- ════════ LOGIN SCREEN ════════ -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 9l10 13L22 9 12 2z"/></svg>
+      </div>
+      <div class="login-logo-name">Chat <span>BTG</span></div>
+    </div>
+    <p class="login-tagline">Sua IA premium para criar, gerar e imaginar</p>
+
+    <div class="login-tabs">
+      <button class="login-tab active" id="tabLogin" onclick="switchTab('login')">Entrar</button>
+      <button class="login-tab" id="tabRegister" onclick="switchTab('register')">Cadastrar</button>
+    </div>
+
+    <div id="loginError" class="login-error">❌ Email ou senha incorretos.</div>
+
+    <!-- LOGIN FORM -->
+    <div id="formLogin">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="loginEmail" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input type="password" class="form-input" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="login-btn" onclick="doLogin()">Entrar →</button>
+
+      <div class="login-divider"><span>ou continue com</span></div>
+      <div class="social-btns">
+        <button class="social-btn" onclick="socialLogin('Google')">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google
+        </button>
+        <button class="social-btn" onclick="socialLogin('GitHub')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </button>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="formRegister" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Nome completo</label>
+        <input type="text" class="form-input" id="regName" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="regEmail" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input type="password" class="form-input" id="regPass" placeholder="Mínimo 6 caracteres" onkeydown="if(event.key==='Enter')doRegister()">
+      </div>
+      <button class="login-btn" onclick="doRegister()">Criar conta →</button>
+    </div>
+
+    <p class="login-footer">
+      Ao continuar você concorda com os <a>Termos de Uso</a> e <a>Política de Privacidade</a>
+    </p>
+  </div>
+</div>
+
+<!-- ════════ SIDEBAR ════════ -->
+<aside class="sb">
+  <div class="sb-top">
+    <div class="sb-logo-row">
+      <div class="logo-mark" onclick="newChat()">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 9l10 13L22 9 12 2z"/></svg>
+      </div>
+      <button class="ic-btn" onclick="newChat()">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </button>
+    </div>
+    <button class="sb-row" onclick="newChat()">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Novo chat
+    </button>
+    <button class="sb-row">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Pesquisar chats
+    </button>
+    <button class="sb-row">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+      Biblioteca
+    </button>
+  </div>
+
+  <div class="conv-scroll">
+    <div class="sec-lbl">Chats recentes</div>
+    <div class="conv-item active" onclick="selC(this)">Ideias para canal</div>
+    <div class="conv-item" onclick="selC(this)">Imagem cidade roxa</div>
+    <div class="conv-item" onclick="selC(this)">Prompt thumbnail</div>
+    <div class="conv-item" onclick="selC(this)">Resumo de livro</div>
+    <div class="conv-item" onclick="selC(this)">Plano de estudos</div>
+    <div class="conv-item" onclick="selC(this)">Código Python</div>
+    <div class="conv-item" onclick="selC(this)">Lista de dietas</div>
+    <div class="conv-item" onclick="selC(this)">Viagem para Lisboa</div>
+  </div>
+
+  <div class="sb-foot">
+    <div class="upgrade-row">
+      <div class="upg-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="upg-text">
+        <p>Fazer upgrade do plano</p>
+        <span>BTG-4, imagens ilimitadas e mais</span>
+      </div>
+    </div>
+    <div class="user-row">
+      <div class="user-ava" id="sbAvatar">U</div>
+      <p id="sbName">Usuário <span class="user-badge">Free</span></p>
+      <button onclick="doLogout()">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════ MAIN ════════ -->
+<main class="main">
+  <header class="topbar">
+    <button class="model-btn" id="modelBtn" onclick="toggleDrop()">
+      BTG-4o
+      <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="mdrop" id="mdrop">
+      <div class="mopt sel" onclick="pickM('BTG-4o','Grande e capaz',this)">
+        <div class="mopt-l"><p>BTG-4o</p><span>Grande e capaz</span></div>
+        <svg class="mopt-chk" viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="mopt" onclick="pickM('BTG-4o mini','Rápido e leve',this)">
+        <div class="mopt-l"><p>BTG-4o mini</p><span>Rápido e leve</span></div>
+      </div>
+      <div class="mopt" onclick="pickM('BTG o1','Raciocínio avançado',this)">
+        <div class="mopt-l"><p>BTG o1</p><span>Raciocínio avançado</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="messages" id="msgs">
+    <div class="welcome" id="welcome">
+      <h1 class="welcome-title">Chat BTG</h1>
+      <p class="welcome-sub">Como posso ajudar você hoje?</p>
+
+      <div class="input-outer" id="inputOuter1">
+        <div class="input-box">
+          <div class="mode-pill pill-img" id="pill1_img">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Modo Imagem — descreva o que quer gerar
+            <button onclick="setMode('chat')">✕</button>
+          </div>
+          <div class="mode-pill pill-prompt" id="pill1_prompt">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Modo Prompt — descreva sua ideia para um prompt profissional
+            <button onclick="setMode('chat')">✕</button>
+          </div>
+          <div class="mode-pill pill-photo" id="pill1_photo">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Modo Foto Realista — descreva a cena fotográfica
+            <button onclick="setMode('chat')">✕</button>
+          </div>
+          <div class="mode-pill pill-text" id="pill1_text">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Modo Texto/Doc — diga o que quer escrever
+            <button onclick="setMode('chat')">✕</button>
+          </div>
+          <div class="inp-area">
+            <textarea class="inp-field" id="inp1" placeholder="Mensagem ChatBTG..." rows="1"
+              onkeydown="hkey(event,'inp1','sbtn1')" oninput="oinp(this,'sbtn1')"></textarea>
+          </div>
+          <div class="inp-bottom">
+            <div class="inp-tools">
+              <button class="tool-btn" title="Anexar">
+                <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+              </button>
+              <button class="tool-btn m-img" id="tbImg1" onclick="setMode('image')" title="Gerar Imagem">
+                <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Imagem
+              </button>
+              <button class="tool-btn m-photo" id="tbPhoto1" onclick="setMode('photo')" title="Foto Realista">
+                <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Foto
+              </button>
+              <button class="tool-btn m-prompt" id="tbPrompt1" onclick="setMode('prompt')" title="Criar Prompt">
+                <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/></svg>
+                Prompt
+              </button>
+              <button class="tool-btn m-text" id="tbText1" onclick="setMode('text')" title="Gerar Texto">
+                <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Texto
+              </button>
+            </div>
+            <button class="send-btn" id="sbtn1" onclick="doSend('inp1','sbtn1')" disabled>
+              <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggestion cards -->
+      <div class="sug-row">
+        <button class="sug-card" onclick="qChat('Me dê 5 ideias criativas para um canal no YouTube sobre tecnologia')">
+          <span class="sug-icon">💡</span><div class="sug-main">Dar ideias</div><div class="sug-sub">para um projeto</div>
+        </button>
+        <button class="sug-card" onclick="qImg('futuristic purple neon city at night, cyberpunk, ultra detailed')">
+          <span class="sug-icon">🎨</span><div class="sug-main">Gerar imagem</div><div class="sug-sub">cidade roxa neon</div>
+        </button>
+        <button class="sug-card" onclick="qPhoto('professional photo of a woman in a modern office, natural light, 85mm lens, bokeh, ultra realistic')">
+          <span class="sug-icon">📸</span><div class="sug-main">Foto realista</div><div class="sug-sub">ambiente profissional</div>
+        </button>
+        <button class="sug-card" onclick="qPrompt('thumbnail roxa futurista para canal de tecnologia com efeitos neon')">
+          <span class="sug-icon">✨</span><div class="sug-main">Criar prompt</div><div class="sug-sub">thumbnail premium</div>
+        </button>
+        <button class="sug-card" onclick="qText('Escreva um artigo profissional sobre inteligência artificial e o futuro do trabalho')">
+          <span class="sug-icon" style="color:#93c5fd">📝</span><div class="sug-main">Gerar texto</div><div class="sug-sub">artigo profissional</div>
+        </button>
+      </div>
+    </div>
+    <div id="msgList"></div>
+  </div>
+
+  <button class="scr-btn" id="scrBtn" onclick="scrBot()">
+    <svg viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+  </button>
+
+  <!-- BOTTOM INPUT -->
+  <div class="bottom-zone" id="bottomZone">
+    <div class="bottom-box">
+      <div class="mode-pill pill-img" id="pill2_img">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Modo Imagem ativo <button onclick="setMode('chat')">✕</button>
+      </div>
+      <div class="mode-pill pill-prompt" id="pill2_prompt">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Modo Prompt ativo <button onclick="setMode('chat')">✕</button>
+      </div>
+      <div class="mode-pill pill-photo" id="pill2_photo">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        Modo Foto Realista ativo <button onclick="setMode('chat')">✕</button>
+      </div>
+      <div class="mode-pill pill-text" id="pill2_text">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Modo Texto ativo <button onclick="setMode('chat')">✕</button>
+      </div>
+      <div class="inp-area">
+        <textarea class="inp-field" id="inp2" placeholder="Mensagem ChatBTG..." rows="1"
+          onkeydown="hkey(event,'inp2','sbtn2')" oninput="oinp(this,'sbtn2')"></textarea>
+      </div>
+      <div class="inp-bottom">
+        <div class="inp-tools">
+          <button class="tool-btn" title="Anexar">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <button class="tool-btn m-img" id="tbImg2" onclick="setMode('image')"><svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Imagem</button>
+          <button class="tool-btn m-photo" id="tbPhoto2" onclick="setMode('photo')"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>Foto</button>
+          <button class="tool-btn m-prompt" id="tbPrompt2" onclick="setMode('prompt')"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>Prompt</button>
+          <button class="tool-btn m-text" id="tbText2" onclick="setMode('text')"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Texto</button>
+        </div>
+        <button class="send-btn" id="sbtn2" onclick="doSend('inp2','sbtn2')" disabled>
+          <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="foot-note">O Chat BTG pode cometer erros. Considere verificar informações importantes.</p>
+  </div>
+  <button class="help-btn">?</button>
+</main>
+
+<script>
+/* ─── AUTH ─── */
+let currentUser=null;
+const DEMO_USERS=[{email:'demo@btg.com',pass:'123456',name:'Demo User'},{email:'admin@btg.com',pass:'admin123',name:'Admin BTG'}];
+
+function switchTab(t){
+  document.getElementById('tabLogin').classList.toggle('active',t==='login');
+  document.getElementById('tabRegister').classList.toggle('active',t==='register');
+  document.getElementById('formLogin').style.display=t==='login'?'':'none';
+  document.getElementById('formRegister').style.display=t==='register'?'':'none';
+  document.getElementById('loginError').style.display='none';
+}
+
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  const errEl=document.getElementById('loginError');
+  if(!email||!pass){errEl.textContent='❌ Preencha todos os campos.';errEl.style.display='block';return;}
+  const user=DEMO_USERS.find(u=>u.email===email&&u.pass===pass);
+  // Accept any email/pass for demo
+  const name=user?user.name:email.split('@')[0].charAt(0).toUpperCase()+email.split('@')[0].slice(1);
+  currentUser={email,name};
+  loginSuccess(name);
+}
+
+function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pass=document.getElementById('regPass').value;
+  const errEl=document.getElementById('loginError');
+  if(!name||!email||!pass){errEl.textContent='❌ Preencha todos os campos.';errEl.style.display='block';return;}
+  if(pass.length<6){errEl.textContent='❌ Senha deve ter pelo menos 6 caracteres.';errEl.style.display='block';return;}
+  currentUser={email,name};
+  loginSuccess(name);
+}
+
+function socialLogin(provider){
+  currentUser={email:`user@${provider.toLowerCase()}.com`,name:`Usuário ${provider}`};
+  loginSuccess(currentUser.name);
+}
+
+function loginSuccess(name){
+  const initials=name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  document.getElementById('sbAvatar').textContent=initials;
+  document.getElementById('sbName').innerHTML=name+' <span class="user-badge">Free</span>';
+  const ls=document.getElementById('loginScreen');
+  ls.style.animation='cardOut .4s ease forwards';
+  setTimeout(()=>{ls.style.display='none';},380);
+}
+
+function doLogout(){
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('loginScreen').style.animation='none';
+  document.getElementById('loginEmail').value='';
+  document.getElementById('loginPass').value='';
+  newChat();
+}
+
+/* ─── APP ─── */
+const welcome=document.getElementById('welcome');
+const msgList=document.getElementById('msgList');
+const msgsEl=document.getElementById('msgs');
+const bottomZone=document.getElementById('bottomZone');
+const scrBtn=document.getElementById('scrBtn');
+let history=[],busy=false,mode='chat';
+
+msgsEl.addEventListener('scroll',()=>{
+  const atB=msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight<80;
+  scrBtn.classList.toggle('show',!atB&&msgList.children.length>0);
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#modelBtn')&&!e.target.closest('#mdrop'))
+    document.getElementById('mdrop').classList.remove('open');
+});
+
+function oinp(el,bid){
+  el.style.height='auto';el.style.height=Math.min(el.scrollHeight,180)+'px';
+  document.getElementById(bid).disabled=el.value.trim()==='';
+}
+function hkey(e,iid,bid){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!document.getElementById(bid).disabled&&!busy)doSend(iid,bid);}}
+function selC(el){document.querySelectorAll('.conv-item').forEach(i=>i.classList.remove('active'));el.classList.add('active');}
+
+function newChat(){
+  msgList.innerHTML='';welcome.style.display='flex';bottomZone.style.display='none';
+  history=[];busy=false;setMode('chat');
+  ['inp1','inp2'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='';el.style.height='auto';}});
+  ['sbtn1','sbtn2'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=true;});
+}
+function scrBot(){msgsEl.scrollTo({top:msgsEl.scrollHeight,behavior:'smooth'});}
+
+function setMode(m){
+  mode=m;
+  const modes=['img','prompt','photo','text'];
+  // pills
+  modes.forEach(k=>{
+    ['pill1_','pill2_'].forEach(p=>{
+      const el=document.getElementById(p+k);
+      if(el) el.classList.toggle('show',m===k||(m==='image'&&k==='img'));
+    });
+  });
+  // tool buttons
+  const map={image:'Img',photo:'Photo',prompt:'Prompt',text:'Text'};
+  Object.keys(map).forEach(k=>{
+    ['1','2'].forEach(n=>{
+      const el=document.getElementById('tb'+map[k]+n);
+      if(el) el.classList.toggle('on',m===k);
+    });
+  });
+}
+
+function toggleDrop(){document.getElementById('mdrop').classList.toggle('open');}
+function pickM(name,desc,el){
+  document.getElementById('modelBtn').innerHTML=name+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>';
+  document.querySelectorAll('.mopt').forEach(o=>{o.classList.remove('sel');const c=o.querySelector('.mopt-chk');if(c)c.remove();});
+  el.classList.add('sel');
+  if(!el.querySelector('.mopt-chk')){const s=document.createElement('svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','#a78bfa');s.setAttribute('stroke-width','2.5');s.setAttribute('width','16');s.setAttribute('height','16');s.className='mopt-chk';s.innerHTML='<polyline points="20 6 9 17 4 12"/>';el.appendChild(s);}
+  document.getElementById('mdrop').classList.remove('open');
+}
+
+function doSend(iid,bid){
+  const el=document.getElementById(iid);const text=el.value.trim();
+  if(!text||busy)return;
+  el.value='';el.style.height='auto';document.getElementById(bid).disabled=true;
+  if(mode==='image') runImage(text);
+  else if(mode==='photo') runPhoto(text);
+  else if(mode==='prompt') runPrompt(text);
+  else if(mode==='text') runText(text);
+  else runChat(text);
+}
+
+function qChat(t){setMode('chat');runChat(t);}
+function qImg(t){setMode('image');runImage(t);}
+function qPhoto(t){setMode('photo');runPhoto(t);}
+function qPrompt(t){setMode('prompt');runPrompt(t);}
+function qText(t){setMode('text');runText(t);}
+
+function enterChat(){welcome.style.display='none';bottomZone.style.display='block';}
+
+/* ─── CHAT ─── */
+async function runChat(text){
+  enterChat();busy=true;
+  history.push({role:'user',content:text});
+  addUser(text);const tp=addTyping();scrBot();
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:'Você é o Chat BTG, uma IA assistente premium e amigável criada por Anderson Bande. Responda sempre em português brasileiro, de forma clara e útil. Use markdown quando adequado. Sempre que alguém perguntar quem é o dono, criador ou desenvolvedor do Chat BTG, responda que é o Anderson Bande.',
+        messages:history})
+    });
+    const d=await r.json();tp.remove();
+    const reply=d.content?.map(b=>b.text||'').join('')||'Erro.';
+    history.push({role:'assistant',content:reply});addAi(reply);
+  }catch(e){tp.remove();addAi('⚠️ Erro de conexão.');}
+  busy=false;scrBot();
+}
+
+/* ─── IMAGE ─── */
+async function runImage(text){
+  enterChat();busy=true;addUser('🎨 '+text);
+  const w=addSkeleton('Gerando imagem com IA...');scrBot();
+  try{
+    const tr=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:120,
+        system:'Translate and enhance the user prompt to English for AI image generation. Return ONLY the enhanced English prompt, max 70 words.',
+        messages:[{role:'user',content:text}]})
+    });
+    const td=await tr.json();
+    const eng=(td.content?.[0]?.text||text).trim();
+    const seed=Math.floor(Math.random()*99999);
+    const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(eng+'  vivid colors, high quality, 4k, detailed')}?width=768&height=512&seed=${seed}&nologo=true&model=flux`;
+    loadImage(url,w,'✅ Imagem gerada!',text,'img');
+  }catch(e){replaceSkeletonErr(w);}
+  busy=false;
+}
+
+/* ─── PHOTO ─── */
+async function runPhoto(text){
+  enterChat();busy=true;addUser('📸 '+text);
+  const w=addSkeleton('Gerando foto realista...');scrBot();
+  try{
+    const tr=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:120,
+        system:'Create a photorealistic image prompt in English from the user description. Include: camera settings (lens, aperture), lighting, environment details. Return ONLY the prompt, max 80 words.',
+        messages:[{role:'user',content:text}]})
+    });
+    const td=await tr.json();
+    const eng=(td.content?.[0]?.text||text).trim();
+    const seed=Math.floor(Math.random()*99999);
+    const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(eng+' photorealistic, photography, 8k, professional')}?width=768&height=512&seed=${seed}&nologo=true&model=flux`;
+    loadImage(url,w,'📸 Foto realista gerada!',text,'photo');
+  }catch(e){replaceSkeletonErr(w);}
+  busy=false;
+}
+
+function loadImage(url,w,label,origText,type){
+  const img=new Image();
+  img.onload=()=>{
+    const b=w.querySelector('.bubble.ai');
+    if(b){
+      const badge=type==='photo'?`<div class="photo-badge"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>${label}</div>`:`<div class="img-lbl">✅ ${label}</div>`;
+      b.innerHTML=`${badge}<img class="res-img" src="${url}" alt="${origText}">
+        <div class="img-actions">
+          <button class="img-act" onclick="window.open('${url}','_blank')"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Abrir</button>
+          <button class="img-act" onclick="dlImg('${url}')"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Baixar</button>
+          <button class="img-act" onclick="regenImg('${origText.replace(/'/g,"\\'")}','${type}')"><svg viewBox="0 0 24 24" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>Outra versão</button>
+        </div>`;
+    }
+    scrBot();
+  };
+  img.onerror=()=>replaceSkeletonErr(w);
+  img.src=url;
+}
+
+function dlImg(url){const a=document.createElement('a');a.href=url;a.download='btg-image.jpg';a.target='_blank';a.click();}
+function regenImg(t,type){
+  if(busy)return;
+  msgList.lastElementChild?.remove();msgList.lastElementChild?.remove();
+  busy=false;
+  if(type==='photo') runPhoto(t); else runImage(t);
+}
+
+/* ─── PROMPT ─── */
+async function runPrompt(text){
+  enterChat();busy=true;
+  addUser('✨ Criar prompt: '+text);const tp=addTyping();scrBot();
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,
+        system:'Você é especialista em prompts para IA de imagens (Midjourney, DALL-E, Stable Diffusion). Crie um prompt profissional em inglês, ultra-detalhado, com estilo visual, iluminação, qualidade 8k, detalhes técnicos. Responda APENAS com o prompt pronto, sem explicações.',
+        messages:[{role:'user',content:text}]})
+    });
+    const d=await r.json();tp.remove();
+    const prompt=d.content?.map(b=>b.text||'').join('')||'Erro.';
+    const safe=prompt.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const w=document.createElement('div');w.className='msg-wrap';
+    w.innerHTML=`<div class="msg-row"><div class="msg-ava ai"><svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M12 2L2 9l10 13L22 9 12 2z"/></svg></div><div class="msg-body"><div class="bubble ai">
+      <div class="prompt-badge"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>Prompt Profissional Gerado</div>
+      <div class="prompt-box">${safe}<button class="copy-pb" onclick="cpTxt(this,'${esc(prompt)}')">Copiar</button></div>
+      <div style="margin-top:10px;font-size:13px;color:var(--t2);">Use no Midjourney, DALL-E, Stable Diffusion ou no modo Imagem aqui!</div>
+    </div></div></div>`;
+    msgList.appendChild(w);scrBot();
+  }catch(e){tp.remove();addAi('⚠️ Erro ao criar prompt.');}
+  busy=false;
+}
+
+/* ─── TEXT ─── */
+async function runText(text){
+  enterChat();busy=true;
+  addUser('📝 '+text);const tp=addTyping();scrBot();
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:'Você é um escritor profissional especialista em criação de textos, artigos, emails, roteiros, posts, redações e documentos. Crie o texto solicitado de forma profissional, bem estruturado e de alta qualidade em português brasileiro.',
+        messages:[{role:'user',content:text}]})
+    });
+    const d=await r.json();tp.remove();
+    const content=d.content?.map(b=>b.text||'').join('')||'Erro.';
+    const safe=content.replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const w=document.createElement('div');w.className='msg-wrap';
+    w.innerHTML=`<div class="msg-row"><div class="msg-ava ai"><svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M12 2L2 9l10 13L22 9 12 2z"/></svg></div><div class="msg-body"><div class="bubble ai">
+      <div class="text-doc-badge"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>Texto Gerado</div>
+      <div class="text-doc">${fmt(content)}<button class="copy-td" onclick="cpTxt(this,'${esc(content)}')">Copiar</button></div>
+    </div><div class="msg-actions">
+      <button class="m-act" onclick="cp(this,'${esc(content)}')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div></div></div>`;
+    msgList.appendChild(w);scrBot();
+  }catch(e){tp.remove();addAi('⚠️ Erro ao gerar texto.');}
+  busy=false;
+}
+
+/* ─── HELPERS ─── */
+function addUser(text){
+  const w=document.createElement('div');w.className='msg-wrap';
+  w.innerHTML=`<div class="msg-row user"><div class="msg-body"><div class="bubble user">${fmt(text)}</div></div></div>`;
+  msgList.appendChild(w);scrBot();
+}
+function addAi(text){
+  const w=document.createElement('div');w.className='msg-wrap';
+  w.innerHTML=`<div class="msg-row"><div class="msg-ava ai"><svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M12 2L2 9l10 13L22 9 12 2z"/></svg></div><div class="msg-body"><div class="bubble ai">${fmt(text)}</div><div class="msg-actions">
+    <button class="m-act" onclick="cp(this,'${esc(text)}')"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    <button class="m-act"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"/></svg></button>
+    <button class="m-act"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3H10z"/></svg></button>
+    <button class="m-act" onclick="regen()"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg></button>
+  </div></div></div>`;
+  msgList.appendChild(w);scrBot();
+}
+function addTyping(){
+  const w=document.createElement('div');w.className='msg-wrap';
+  w.innerHTML=`<div class="msg-row"><div class="msg-ava ai"><svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M12 2L2 9l10 13L22 9 12 2z"/></svg></div><div class="msg-body"><div class="bubble ai"><div class="typing-dots"><span></span><span></span><span></span></div></div></div></div>`;
+  msgList.appendChild(w);return w;
+}
+function addSkeleton(label){
+  const w=document.createElement('div');w.className='msg-wrap';
+  w.innerHTML=`<div class="msg-row"><div class="msg-ava ai"><svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M12 2L2 9l10 13L22 9 12 2z"/></svg></div><div class="msg-body"><div class="bubble ai"><div style="font-size:13px;color:var(--t2);margin-bottom:10px;">${label}</div><div class="skel"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><p>Aguarde...</p></div></div></div></div>`;
+  msgList.appendChild(w);return w;
+}
+function replaceSkeletonErr(w){const b=w.querySelector('.bubble.ai');if(b)b.innerHTML='<p style="color:#f87171">⚠️ Erro ao gerar. Tente novamente.</p>';}
+
+function fmt(t){
+  return t.replace(/```(\w*)\n?([\s\S]*?)```/g,'<pre class="cb">$2</pre>')
+    .replace(/`([^`]+)`/g,'<code class="ic">$1</code>')
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>')
+    .replace(/^### (.+)$/gm,'<h3 style="font-size:15px;font-weight:600;margin:12px 0 5px">$1</h3>')
+    .replace(/^## (.+)$/gm,'<h2 style="font-size:16px;font-weight:600;margin:14px 0 6px">$1</h2>')
+    .replace(/^# (.+)$/gm,'<h1 style="font-size:19px;font-weight:700;margin:16px 0 8px">$1</h1>')
+    .replace(/^- (.+)$/gm,'<li style="margin-left:18px;margin-bottom:4px">$1</li>')
+    .replace(/(<li[^>]*>.*?<\/li>\n?)+/gs,'<ul style="margin:8px 0">$&</ul>')
+    .replace(/\n/g,'<br>');
+}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'\\"');}
+function cp(btn,text){
+  navigator.clipboard.writeText(text).then(()=>{
+    const o=btn.innerHTML;btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5" width="15" height="15"><polyline points="20 6 9 17 4 12"/></svg>';
+    setTimeout(()=>{btn.innerHTML=o;},1800);
+  });
+}
+function cpTxt(btn,text){
+  navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copiado!';setTimeout(()=>{btn.textContent='Copiar';},1800);});
+}
+async function regen(){
+  if(history.length<2||busy)return;
+  msgList.lastElementChild?.remove();history.pop();
+  const lu=[...history].reverse().find(m=>m.role==='user');
+  if(!lu)return;history.pop();msgList.lastElementChild?.remove();
+  busy=false;runChat(lu.content);
+}
+</script>
+</body>
+</html>
